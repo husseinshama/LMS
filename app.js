@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('fs');
 
 const app = express();
+app.use(express.json());
 
 const courses = JSON.parse(
   fs.readFileSync(`${__dirname}/dev-data/data/courses-simple-data.json`),
@@ -15,6 +16,25 @@ app.get('/api/v1/courses', (req, res) => {
       courses,
     },
   });
+});
+
+app.post('/api/v1/courses', (req, res) => {
+  const newId = courses[courses.length - 1].id + 1;
+  const newCourse = Object.assign({ id: newId }, req.body);
+
+  courses.push(newCourse);
+  fs.writeFile(
+    `${__dirname}/dev-data/data/courses-simple-data.json`,
+    JSON.stringify(courses),
+    (err) => {
+      res.status(201).json({
+        status: 'success',
+        data: {
+          course: newCourse,
+        },
+      });
+    },
+  );
 });
 
 const port = 8000;

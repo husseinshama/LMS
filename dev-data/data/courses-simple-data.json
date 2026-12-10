@@ -28,5 +28,11 @@
     "name": "Full-Stack MERN Project",
     "description": "Connect your React frontend with a Node.js and MongoDB backend to deploy a complete app.",
     "duration": "20 hours"
+  },
+  {
+    "id": 6,
+    "name": "Test course",
+    "discription": "new course",
+    "duration": "5 hours"
   }
 ]
