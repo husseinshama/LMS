@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Node.js and Express Bootcamp",
+    "description": "Learn how to build fast and scalable RESTful APIs using Node.js and Express from scratch.",
+    "duration": "12 hours"
+  },
+  {
+    "id": 2,
+    "name": "Complete React Developer Guide",
+    "description": "Master modern React, hooks, routing, and state management by building real-world projects.",
+    "duration": "18 hours"
+  },
+  {
+    "id": 3,
+    "name": "MongoDB and Mongoose Essentials",
+    "description": "Understand NoSQL databases, data modeling, schemas, and queries with MongoDB.",
+    "duration": "8 hours"
+  },
+  {
+    "id": 4,
+    "name": "Modern JavaScript Fundamentals",
+    "description": "Deep dive into asynchronous JavaScript, promises, async/await, and ES6+ features.",
+    "duration": "15 hours"
+  },
+  {
+    "id": 5,
+    "name": "Full-Stack MERN Project",
+    "description": "Connect your React frontend with a Node.js and MongoDB backend to deploy a complete app.",
+    "duration": "20 hours"
+  }
+]
