@@ -1,18 +1,5 @@
-const fs = require('fs');
-
-const courses = JSON.parse(
-  fs.readFileSync(`${__dirname}/../dev-data/data/courses-simple-data.json`),
-);
-
-exports.checkID = (req, res, next, val) => {
-  if (req.params.id * 1 > courses.length) {
-    return res.status(404).json({
-      status: 'fail',
-      message: 'Invalid ID',
-    });
-  }
-  next();
-};
+// const fs = require('fs');
+const Course = require('./../models/courseModel');
 
 exports.checkData = (req, res, next) => {
   if (
@@ -30,54 +17,52 @@ exports.checkData = (req, res, next) => {
 };
 
 exports.getAllCourses = (req, res) => {
-  res.status(200).json({
-    status: 'success',
-    result: courses.length,
-    data: {
-      courses,
-    },
-  });
+  // res.status(200).json({
+  //   status: 'success',
+  //   result: courses.length,
+  //   data: {
+  //     courses,
+  //   },
+  // });
 };
 exports.getCourse = (req, res) => {
-  const id = req.params.id * 1;
-  const course = courses.find((el) => el.id === id);
+  // const id = req.params.id * 1;
+  // const course = courses.find((el) => el.id === id);
 
-  res.status(200).json({
-    status: 'success',
-    data: {
-      course,
-    },
-  });
+  // res.status(200).json({
+  //   status: 'success',
+  //   data: {
+  //     course,
+  //   },
+  // });
 };
-exports.createCourse = (req, res) => {
-  const newId = courses[courses.length - 1].id + 1;
-  const newCourse = Object.assign({ id: newId }, req.body);
-
-  courses.push(newCourse);
-  fs.writeFile(
-    `${__dirname}/dev-data/data/courses-simple-data.json`,
-    JSON.stringify(courses),
-    (err) => {
-      res.status(201).json({
-        status: 'success',
-        data: {
-          course: newCourse,
-        },
-      });
-    },
-  );
+exports.createCourse = async (req, res) => {
+  try {
+    const newCourse = await Course.create(req.body);
+    res.status(201).json({
+      status: 'success',
+      data: {
+        course: newCourse,
+      },
+    });
+  } catch (err) {
+    res.status(400).json({
+      status: 'fail',
+      message: 'Invalid data sent!',
+    });
+  }
 };
 exports.updateCourse = (req, res) => {
-  res.status(200).json({
-    status: 'success',
-    data: {
-      course: '<Updated>',
-    },
-  });
+  // res.status(200).json({
+  //   status: 'success',
+  //   data: {
+  //     course: '<Updated>',
+  //   },
+  // });
 };
 exports.deleteCourse = (req, res) => {
-  res.status(200).json({
-    status: 'success',
-    message: 'Deleted',
-  });
+  // res.status(200).json({
+  //   status: 'success',
+  //   message: 'Deleted',
+  // });
 };

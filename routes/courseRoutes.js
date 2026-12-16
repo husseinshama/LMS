@@ -3,12 +3,12 @@ const courseController = require('./../controllers/courseController');
 
 const router = express.Router();
 
-router.param('id', courseController.checkID);
+// router.param('id', courseController.checkID);
 
 router
   .route('/')
   .get(courseController.getAllCourses)
-  .post(courseController.checkData, courseController.createCourse);
+  .post(courseController.createCourse);
 
 router
   .route('/:id')
