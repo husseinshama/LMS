@@ -9,12 +9,14 @@ const courseSchema = new mongoose.Schema({
 
   description: String,
 
-  rating: Number,
+  duration: String,
 
   price: {
     type: Number,
     required: [true, 'The course must have a price'],
   },
+
+  rating: Number,
 });
 
 const Course = mongoose.model('Course', courseSchema);

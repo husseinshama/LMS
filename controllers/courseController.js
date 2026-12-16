@@ -4,14 +4,16 @@ const Course = require('./../models/courseModel');
 exports.getAllCourses = async (req, res) => {
   try {
     const courses = await Course.find();
+
     res.status(200).json({
       status: 'success',
+      result: courses.length,
       data: {
         courses,
       },
     });
   } catch (err) {
-    res.status(401).json({
+    res.status(404).json({
       status: 'fail',
       message: err,
     });
@@ -27,7 +29,7 @@ exports.getCourse = async (req, res) => {
       },
     });
   } catch (err) {
-    res.status(401).json({
+    res.status(404).json({
       status: 'success',
       message: err.message,
     });
@@ -42,6 +44,7 @@ exports.createCourse = async (req, res) => {
         course: newCourse,
       },
     });
+    // eslint-disable-next-line no-unused-vars
   } catch (err) {
     res.status(400).json({
       status: 'fail',
@@ -49,17 +52,36 @@ exports.createCourse = async (req, res) => {
     });
   }
 };
-exports.updateCourse = (req, res) => {
-  // res.status(200).json({
-  //   status: 'success',
-  //   data: {
-  //     course: '<Updated>',
-  //   },
-  // });
+exports.updateCourse = async (req, res) => {
+  try {
+    const course = await Course.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
+    res.status(200).json({
+      status: 'success',
+      data: {
+        course,
+      },
+    });
+  } catch (err) {
+    res.status(404).json({
+      status: 'success',
+      message: err.message,
+    });
+  }
 };
-exports.deleteCourse = (req, res) => {
-  // res.status(200).json({
-  //   status: 'success',
-  //   message: 'Deleted',
-  // });
+exports.deleteCourse = async (req, res) => {
+  try {
+    // eslint-disable-next-line no-unused-vars
+    const course = await Course.findByIdAndDelete(req.params.id);
+    res.status(204).json({
+      status: 'success',
+    });
+  } catch (err) {
+    res.status(404).json({
+      status: 'fail',
+      message: err.message,
+    });
+  }
 };
