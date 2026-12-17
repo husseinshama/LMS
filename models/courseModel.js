@@ -1,23 +1,119 @@
 const mongoose = require('mongoose');
+const courseSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: [true, 'A course must have a name'],
+      unique: true,
+      trim: true,
+    },
+    description: {
+      type: String,
+      required: [true, 'A course must have a description'],
+      trim: true,
+    },
+    summary: {
+      type: String,
+      trim: true,
+      required: [true, 'A course must have a summary'],
+    },
+    duration: {
+      type: Number,
+      required: [true, 'A course must have a duration'],
+    },
+    level: {
+      type: String,
+      required: [true, 'A course must have a level'],
+      enum: {
+        values: ['beginner', 'intermediate', 'advanced'],
+        message: 'Level must be either: beginner, intermediate, or advanced',
+      },
+    },
+    ratingsAverage: {
+      type: Number,
+      default: 4.5,
+      min: [0, 'Rating must be above 0'],
+      max: [5, 'Rating must be below 5.0'],
+    },
+    ratingsQuantity: {
+      type: Number,
+      default: 0,
+      min: [0, 'Ratings quantity cannot be negative'],
+    },
+    imageCover: {
+      type: String,
+      required: [true, 'A course must have a cover image'],
+    },
 
-const courseSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: [true, 'The couse must have a name'],
-    unique: true,
+    promoVideo: {
+      type: String,
+      trim: true,
+    },
+    isFree: {
+      type: Boolean,
+      default: false,
+    },
+    price: {
+      type: Number,
+      default: 0,
+      min: [0, 'Price cannot be negative'],
+      required: function () {
+        return !this.isFree;
+      },
+    },
+    priceDiscount: {
+      type: Number,
+      min: [0, 'Discount cannot be negative'],
+    },
+    certificate: {
+      enabled: {
+        type: Boolean,
+        default: false,
+      },
+      requireAllSections: {
+        type: Boolean,
+        default: true,
+      },
+      requireQuizzes: {
+        type: Boolean,
+        default: true,
+      },
+    },
+    studentsCount: {
+      type: Number,
+      default: 0,
+      min: [0, 'Students count cannot be negative'],
+    },
+    articles: [
+      {
+        title: {
+          type: String,
+          required: [true, 'An article must have a title'],
+          trim: true,
+        },
+        content: {
+          type: String,
+          required: [true, 'An article must have content'],
+        },
+        url: {
+          type: String,
+          trim: true,
+        },
+      },
+    ],
+    status: {
+      type: String,
+      enum: ['draft', 'published'],
+      default: 'draft',
+    },
   },
-
-  description: String,
-
-  duration: String,
-
-  price: {
-    type: Number,
-    required: [true, 'The course must have a price'],
+  {
+    timestamps: {
+      createdAt: 'createdAt',
+      updatedAt: 'lastUpdated',
+    },
   },
-
-  rating: Number,
-});
+);
 
 const Course = mongoose.model('Course', courseSchema);
 

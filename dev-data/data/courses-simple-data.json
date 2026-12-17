@@ -1,38 +1,61 @@
 [
   {
-    "id": 1,
-    "name": "Node.js and Express Bootcamp",
-    "description": "Learn how to build fast and scalable RESTful APIs using Node.js and Express from scratch.",
-    "duration": "12 hours"
+    "name": "Complete Node.js & MongoDB Bootcamp",
+    "description": "Master backend development by building scalable RESTful APIs using Node.js, Express, and MongoDB with Mongoose, covering MVC architecture, validation, and authentication.",
+    "summary": "Build production-ready REST APIs with Node.js, Express, and MongoDB.",
+    "duration": 24,
+    "level": "intermediate",
+    "ratingsAverage": 4.8,
+    "ratingsQuantity": 145,
+    "imageCover": "nodejs-bootcamp-cover.jpg",
+    "isFree": false,
+    "price": 120,
+    "priceDiscount": 25,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": true,
+      "requireQuizzes": true
+    },
+    "studentsCount": 320,
+    "articles": [
+      {
+        "title": "Understanding the MVC Architecture",
+        "content": "MVC separates your application into Models, Views, and Controllers to keep your backend code clean, modular, and maintainable.",
+        "url": "https://example.com/articles/mvc-architecture"
+      },
+      {
+        "title": "Mongoose Data Validation Best Practices",
+        "content": "Learn how to use built-in and custom validators in Mongoose to enforce clean data before it reaches your database.",
+        "url": "https://example.com/articles/mongoose-validation"
+      }
+    ],
+    "status": "published"
   },
   {
-    "id": 2,
-    "name": "Complete React Developer Guide",
-    "description": "Master modern React, hooks, routing, and state management by building real-world projects.",
-    "duration": "18 hours"
-  },
-  {
-    "id": 3,
-    "name": "MongoDB and Mongoose Essentials",
-    "description": "Understand NoSQL databases, data modeling, schemas, and queries with MongoDB.",
-    "duration": "8 hours"
-  },
-  {
-    "id": 4,
-    "name": "Modern JavaScript Fundamentals",
-    "description": "Deep dive into asynchronous JavaScript, promises, async/await, and ES6+ features.",
-    "duration": "15 hours"
-  },
-  {
-    "id": 5,
-    "name": "Full-Stack MERN Project",
-    "description": "Connect your React frontend with a Node.js and MongoDB backend to deploy a complete app.",
-    "duration": "20 hours"
-  },
-  {
-    "id": 6,
-    "name": "Test course",
-    "discription": "new course",
-    "duration": "5 hours"
+    "name": "JavaScript Fundamentals for Beginners",
+    "description": "A practical introduction to modern JavaScript covering variables, functions, arrays, objects, DOM manipulation, and asynchronous programming basics.",
+    "summary": "Learn the core building blocks of modern JavaScript from scratch.",
+    "duration": 8,
+    "level": "beginner",
+    "ratingsAverage": 4.5,
+    "ratingsQuantity": 0,
+    "imageCover": "js-fundamentals-cover.jpg",
+    "promoVideo": "[https://example.com/videos/nodejs-promo.mp4]",
+    "isFree": true,
+    "price": 0,
+    "certificate": {
+      "enabled": false,
+      "requireAllSections": true,
+      "requireQuizzes": false
+    },
+    "studentsCount": 85,
+    "articles": [
+      {
+        "title": "ES6 Features You Should Know",
+        "content": "Explore arrow functions, destructuring, template literals, and spread operators that make modern JavaScript cleaner and easier to read.",
+        "url": "https://example.com/articles/es6-features"
+      }
+    ],
+    "status": "draft"
   }
 ]
