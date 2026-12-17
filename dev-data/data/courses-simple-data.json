@@ -57,5 +57,87 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "name": "React & Next.js Mastery",
+    "description": "Build fast, SEO-friendly modern web applications using React, Next.js App Router, server actions, TanStack Query, and Tailwind CSS.",
+    "summary": "Develop production web apps with React and Next.js.",
+    "duration": 32,
+    "level": "advanced",
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 210,
+    "imageCover": "react-nextjs-cover.jpg",
+    "promoVideo": "https://example.com/videos/react-nextjs-promo.mp4",
+    "isFree": false,
+    "price": 150,
+    "priceDiscount": 30,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": true,
+      "requireQuizzes": true
+    },
+    "studentsCount": 540,
+    "articles": [
+      {
+        "title": "Server Components vs Client Components",
+        "content": "Learn when to render components on the server to reduce bundle size and improve initial load performance.",
+        "url": "https://example.com/articles/rsc-guide"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "SQL & Database Design Essentials",
+    "description": "Understand relational databases from the ground up, covering normalization, indexing, complex JOIN queries, and performance tuning with MySQL.",
+    "summary": "Master relational modeling and SQL querying for backend systems.",
+    "duration": 14,
+    "level": "beginner",
+    "ratingsAverage": 4.3,
+    "ratingsQuantity": 64,
+    "imageCover": "sql-essentials-cover.jpg",
+    "promoVideo": "https://example.com/videos/sql-promo.mp4",
+    "isFree": false,
+    "price": 60,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": true,
+      "requireQuizzes": false
+    },
+    "studentsCount": 195,
+    "articles": [
+      {
+        "title": "Database Indexing Explained",
+        "content": "How B-Tree indexes speed up read queries and when they might slow down write operations.",
+        "url": "https://example.com/articles/db-indexing"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Git, GitHub & Docker for Developers",
+    "description": "Streamline your development workflow with Git branching strategies, pull requests, and containerizing Node.js applications with Docker.",
+    "summary": "Learn version control workflows and container basics.",
+    "duration": 10,
+    "level": "intermediate",
+    "ratingsAverage": 4.6,
+    "ratingsQuantity": 38,
+    "imageCover": "git-docker-cover.jpg",
+    "promoVideo": "https://example.com/videos/git-docker-promo.mp4",
+    "isFree": true,
+    "price": 0,
+    "certificate": {
+      "enabled": false,
+      "requireAllSections": true,
+      "requireQuizzes": false
+    },
+    "studentsCount": 410,
+    "articles": [
+      {
+        "title": "Clean Commit Messages with Conventional Commits",
+        "content": "Write readable and structured Git commit history that scales across teams.",
+        "url": "https://example.com/articles/conventional-commits"
+      }
+    ],
+    "status": "published"
   }
 ]

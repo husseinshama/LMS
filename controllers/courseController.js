@@ -3,7 +3,15 @@ const Course = require('./../models/courseModel');
 
 exports.getAllCourses = async (req, res) => {
   try {
-    const courses = await Course.find();
+    const queryObj = { ...req.query };
+
+    const excludedFields = ['page', 'sort', 'limit', 'fields'];
+
+    excludedFields.forEach((el) => delete queryObj[el]);
+
+    const query = Course.find(queryObj);
+
+    const courses = await query;
 
     res.status(200).json({
       status: 'success',
