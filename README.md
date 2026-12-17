@@ -33,7 +33,7 @@ RESTful API for a Learning Management System (LMS) built with **Node.js** and **
 
 4. **Run the server**
    ```bash
-   npm run start:dev
+   npm run start
    ```
 
 ## API Endpoints
