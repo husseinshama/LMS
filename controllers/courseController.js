@@ -18,9 +18,9 @@ exports.getAllCourses = async (req, res) => {
     // 2) Sorting
     if (req.query.sort) {
       const sortBy = req.query.sort.split(',').join(' ');
-      query = query.sort(sortBy);
+      query = query.sort(`${sortBy} _id`);
     } else {
-      query.sort('-createdAt');
+      query.sort('-createdAt _id');
     }
 
     // 3) Field limiting
@@ -29,6 +29,18 @@ exports.getAllCourses = async (req, res) => {
       query = query.select(fields);
     } else {
       query = query.select('-__v');
+    }
+
+    // 4) Pagination
+    const page = req.query.page * 1 || 1;
+    const limit = req.query.limit * 1 || 100;
+    const skip = (page - 1) * limit;
+
+    query = query.skip(skip).limit(limit);
+
+    if (req.query.page) {
+      const numCourses = await Course.countDocuments();
+      if (skip >= numCourses) throw new Error('This page does no exist');
     }
 
     // Execute query
