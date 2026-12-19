@@ -1,50 +1,21 @@
-// const fs = require('fs');
 const Course = require('./../models/courseModel');
+const ApiFeatures = require('./../Utils/ApiFeatures');
+exports.aliasTopCourses = (req, res, next) => {
+  req.query.limit = '3';
+  req.query.sort = '-ratingsAverage,price';
+  req.query.fields = 'name,price,ratingsAverage,summary,level';
+  next();
+};
 
 exports.getAllCourses = async (req, res) => {
   try {
-    // Build query
-    // 1A) Filtring
-    const queryObj = { ...req.query };
-    const excludedFields = ['page', 'sort', 'limit', 'fields'];
-    excludedFields.forEach((el) => delete queryObj[el]);
-
-    // 1B) Advanced filtring
-    let queryStr = JSON.stringify(queryObj);
-    queryStr = queryStr.replace(/\b(gte|gt|lte|lt)\b/g, (match) => `$${match}`);
-
-    let query = Course.find(JSON.parse(queryStr));
-
-    // 2) Sorting
-    if (req.query.sort) {
-      const sortBy = req.query.sort.split(',').join(' ');
-      query = query.sort(`${sortBy} _id`);
-    } else {
-      query.sort('-createdAt _id');
-    }
-
-    // 3) Field limiting
-    if (req.query.fields) {
-      const fields = req.query.fields.split(',').join(' ');
-      query = query.select(fields);
-    } else {
-      query = query.select('-__v');
-    }
-
-    // 4) Pagination
-    const page = req.query.page * 1 || 1;
-    const limit = req.query.limit * 1 || 100;
-    const skip = (page - 1) * limit;
-
-    query = query.skip(skip).limit(limit);
-
-    if (req.query.page) {
-      const numCourses = await Course.countDocuments();
-      if (skip >= numCourses) throw new Error('This page does no exist');
-    }
-
     // Execute query
-    const courses = await query;
+    const features = new ApiFeatures(Course.find(), req.query)
+      .filter()
+      .sort()
+      .limitFields()
+      .paginate();
+    const courses = await features.query;
 
     res.status(200).json({
       status: 'success',
@@ -56,7 +27,7 @@ exports.getAllCourses = async (req, res) => {
   } catch (err) {
     res.status(404).json({
       status: 'fail',
-      message: err,
+      message: err.message,
     });
   }
 };
