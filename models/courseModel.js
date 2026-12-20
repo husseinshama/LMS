@@ -131,6 +131,12 @@ courseSchema.pre('save', function (next) {
 // Query middleware
 courseSchema.pre(/^find/, function (next) {
   this.find({ secretCourse: { $ne: true } });
+  next();
+});
+
+// Aggregation middleware
+courseSchema.pre('aggregate', function (next) {
+  this.pipeline({ match: { secretCourse: { $ne: true } } });
 });
 
 const Course = mongoose.model('Course', courseSchema);
