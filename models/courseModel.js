@@ -108,6 +108,11 @@ const courseSchema = new mongoose.Schema(
       enum: ['draft', 'published', 'archived'],
       default: 'draft',
     },
+
+    secretCourse: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: {
@@ -121,6 +126,11 @@ const courseSchema = new mongoose.Schema(
 courseSchema.pre('save', function (next) {
   this.slug = slugify(this.name, { lower: true });
   next();
+});
+
+// Query middleware
+courseSchema.pre(/^find/, function (next) {
+  this.find({ secretCourse: { $ne: true } });
 });
 
 const Course = mongoose.model('Course', courseSchema);
