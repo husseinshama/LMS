@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const slugify = require('slugify');
 const courseSchema = new mongoose.Schema(
   {
     name: {
@@ -7,6 +8,7 @@ const courseSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+    slug: String,
     description: {
       type: String,
       required: [true, 'A course must have a description'],
@@ -114,6 +116,12 @@ const courseSchema = new mongoose.Schema(
     },
   },
 );
+
+// Document middleware
+courseSchema.pre('save', function (next) {
+  this.slug = slugify(this.name, { lower: true });
+  next();
+});
 
 const Course = mongoose.model('Course', courseSchema);
 
