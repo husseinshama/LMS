@@ -8,6 +8,8 @@ router
   .route('/top-3-cheap')
   .get(courseController.aliasTopCourses, courseController.getAllCourses);
 
+router.route('/course-stats').get(courseController.getCourseStats);
+
 router
   .route('/')
   .get(courseController.getAllCourses)

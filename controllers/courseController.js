@@ -97,3 +97,102 @@ exports.deleteCourse = async (req, res) => {
     });
   }
 };
+exports.getCourseStats = async (req, res) => {
+  try {
+    const stats = await Course.aggregate([
+      {
+        $match: {
+          status: 'published',
+          ratingsAverage: { $gte: 4.5 },
+        },
+      },
+      {
+        $addFields: {
+          effectivePrice: {
+            $cond: {
+              if: { $eq: ['$isFree', true] },
+              then: 0,
+              else: {
+                $max: [
+                  0,
+                  { $subtract: ['$price', { $ifNull: ['$priceDiscount', 0] }] },
+                ],
+              },
+            },
+          },
+        },
+      },
+      {
+        $group: {
+          _id: { $toUpper: '$level' },
+          numCourses: { $sum: 1 },
+          numRatings: { $sum: '$ratingsQuantity' },
+          totalStudents: { $sum: '$studentsCount' },
+          avgRatings: { $avg: '$ratingsAverage' },
+          avgPrice: { $avg: '$effectivePrice' },
+          minPrice: { $min: '$effectivePrice' },
+          maxPrice: { $max: '$effectivePrice' },
+          fullPriceCoursesCount: {
+            $sum: {
+              $cond: [
+                {
+                  $and: [
+                    { $ne: ['$isFree', true] },
+                    { $lte: [{ $ifNull: ['$priceDiscount', 0] }, 0] },
+                  ],
+                },
+                1,
+                0,
+              ],
+            },
+          },
+
+          freeCoursesCount: {
+            $sum: {
+              $cond: {
+                if: { $eq: ['$isFree', true] },
+                then: 1,
+                else: 0,
+              },
+            },
+          },
+          discountedCoursesCount: {
+            $sum: {
+              $cond: [
+                {
+                  $and: [
+                    { $ne: ['$isFree', true] },
+                    { $gt: [{ $ifNull: ['$priceDiscount', 0] }, 0] },
+                  ],
+                },
+                1,
+                0,
+              ],
+            },
+          },
+        },
+      },
+      {
+        $addFields: {
+          avgRatings: { $round: ['$avgRatings', 2] },
+          avgPrice: { $round: ['$avgPrice', 2] },
+        },
+      },
+      {
+        $sort: { avgPrice: 1 },
+      },
+    ]);
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        stats,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({
+      status: 'error',
+      message: err.message,
+    });
+  }
+};

@@ -40,7 +40,7 @@
     "ratingsAverage": 4.5,
     "ratingsQuantity": 0,
     "imageCover": "js-fundamentals-cover.jpg",
-    "promoVideo": "[https://example.com/videos/nodejs-promo.mp4]",
+    "promoVideo": "https://example.com/videos/js-fundamentals-promo.mp4",
     "isFree": true,
     "price": 0,
     "certificate": {
@@ -98,6 +98,7 @@
     "promoVideo": "https://example.com/videos/sql-promo.mp4",
     "isFree": false,
     "price": 60,
+    "priceDiscount": 10,
     "certificate": {
       "enabled": true,
       "requireAllSections": true,
@@ -136,6 +137,284 @@
         "title": "Clean Commit Messages with Conventional Commits",
         "content": "Write readable and structured Git commit history that scales across teams.",
         "url": "https://example.com/articles/conventional-commits"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Node.js & Express API Architecture",
+    "description": "Design scalable REST APIs with Express 5, clean controller patterns, input validation, and MongoDB aggregation pipelines.",
+    "summary": "Build production-ready backend APIs with Node.js and Mongoose.",
+    "duration": 24,
+    "level": "intermediate",
+    "ratingsAverage": 4.8,
+    "ratingsQuantity": 140,
+    "imageCover": "nodejs-architecture-cover.jpg",
+    "promoVideo": "https://example.com/videos/nodejs-architecture-promo.mp4",
+    "isFree": false,
+    "price": 110,
+    "priceDiscount": 20,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": true,
+      "requireQuizzes": true
+    },
+    "studentsCount": 390,
+    "articles": [
+      {
+        "title": "Structuring Express Routers & Controllers",
+        "content": "Keep routes thin and move business logic into controllers or services to make refactoring easier.",
+        "url": "https://example.com/articles/express-structure"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "MongoDB Data Modeling & Aggregation",
+    "description": "Master schema design, indexing strategies, lookups, and multi-stage aggregation pipelines for analytics and reporting.",
+    "summary": "Turn raw MongoDB collections into fast analytical reports.",
+    "duration": 18,
+    "level": "advanced",
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 210,
+    "imageCover": "mongodb-aggregation-cover.jpg",
+    "promoVideo": "https://example.com/videos/mongodb-aggregation-promo.mp4",
+    "isFree": false,
+    "price": 135,
+    "priceDiscount": 35,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": true,
+      "requireQuizzes": false
+    },
+    "studentsCount": 475,
+    "articles": [
+      {
+        "title": "When to Embed vs Reference in MongoDB",
+        "content": "Base your schema decisions on access patterns, document growth limits, and atomicity requirements.",
+        "url": "https://example.com/articles/embed-vs-reference"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "TypeScript for Full-Stack Developers",
+    "description": "Add strict typing to React components, Express request handlers, and shared API DTOs to catch bugs before runtime.",
+    "summary": "Catch bugs early with practical TypeScript patterns.",
+    "duration": 16,
+    "level": "intermediate",
+    "ratingsAverage": 4.6,
+    "ratingsQuantity": 88,
+    "imageCover": "typescript-fullstack-cover.jpg",
+    "promoVideo": "https://example.com/videos/typescript-promo.mp4",
+    "isFree": false,
+    "price": 90,
+    "priceDiscount": 15,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": false,
+      "requireQuizzes": true
+    },
+    "studentsCount": 260,
+    "articles": [
+      {
+        "title": "Narrowing Union Types Safely",
+        "content": "Use discriminated unions and type guards instead of unsafe type assertions.",
+        "url": "https://example.com/articles/ts-narrowing"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "HTML & CSS Foundations for Beginners",
+    "description": "Learn semantic HTML, Flexbox, CSS Grid, responsive layouts, and accessibility basics by building real landing pages.",
+    "summary": "Start building responsive web interfaces from scratch.",
+    "duration": 12,
+    "level": "beginner",
+    "ratingsAverage": 4.4,
+    "ratingsQuantity": 52,
+    "imageCover": "html-css-foundations-cover.jpg",
+    "promoVideo": "https://example.com/videos/html-css-promo.mp4",
+    "isFree": true,
+    "price": 0,
+    "certificate": {
+      "enabled": false,
+      "requireAllSections": true,
+      "requireQuizzes": false
+    },
+    "studentsCount": 620,
+    "articles": [
+      {
+        "title": "Flexbox vs CSS Grid in Practice",
+        "content": "Use Flexbox for one-dimensional alignment and CSS Grid for two-dimensional page layouts.",
+        "url": "https://example.com/articles/flexbox-vs-grid"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "System Design & Caching Draft",
+    "description": "Explore rate limiting, Redis caching strategies, read replicas, and queue workers for high-traffic LMS platforms.",
+    "summary": "Draft notes on scaling APIs and background jobs.",
+    "duration": 20,
+    "level": "advanced",
+    "ratingsAverage": 4.2,
+    "ratingsQuantity": 12,
+    "imageCover": "system-design-draft-cover.jpg",
+    "promoVideo": "https://example.com/videos/system-design-promo.mp4",
+    "isFree": false,
+    "price": 160,
+    "priceDiscount": 40,
+    "certificate": {
+      "enabled": false,
+      "requireAllSections": false,
+      "requireQuizzes": false
+    },
+    "studentsCount": 40,
+    "articles": [
+      {
+        "title": "Cache Invalidation Basics",
+        "content": "TTL expiration and write-through updates help keep cached responses fresh.",
+        "url": "https://example.com/articles/cache-invalidation"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "name": "PostgreSQL Performance & Indexing",
+    "description": "Analyze EXPLAIN plans, partial indexes, partitioning, and connection pooling for high-write relational workloads.",
+    "summary": "Tune slow SQL queries and scale PostgreSQL.",
+    "duration": 15,
+    "level": "advanced",
+    "ratingsAverage": 4.7,
+    "ratingsQuantity": 93,
+    "imageCover": "postgres-tuning-cover.jpg",
+    "promoVideo": "https://example.com/videos/postgres-tuning-promo.mp4",
+    "isFree": false,
+    "price": 105,
+    "priceDiscount": 20,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": true,
+      "requireQuizzes": true
+    },
+    "studentsCount": 215,
+    "articles": [
+      {
+        "title": "Reading EXPLAIN ANALYZE Output",
+        "content": "Spot sequential scans, nested loop bottlenecks, and row estimation mismatches.",
+        "url": "https://example.com/articles/explain-analyze"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "REST API Security & JWT Deep Dive",
+    "description": "Protect endpoints with refresh token rotation, RBAC, rate limiting, helmet headers, and OWASP API checks.",
+    "summary": "Harden Node.js APIs against common auth attacks.",
+    "duration": 11,
+    "level": "intermediate",
+    "ratingsAverage": 4.8,
+    "ratingsQuantity": 176,
+    "imageCover": "api-security-cover.jpg",
+    "promoVideo": "https://example.com/videos/api-security-promo.mp4",
+    "isFree": false,
+    "price": 85,
+    "priceDiscount": 25,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": true,
+      "requireQuizzes": true
+    },
+    "studentsCount": 490,
+    "articles": [
+      {
+        "title": "HttpOnly Cookies vs Bearer Tokens",
+        "content": "Compare XSS and CSRF trade-offs when storing session credentials in browsers.",
+        "url": "https://example.com/articles/cookies-vs-bearer"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "Tailwind CSS Rapid UI Kit",
+    "description": "Build accessible design systems, dark mode themes, and reusable layout primitives quickly with Tailwind CSS.",
+    "summary": "Ship clean UI components faster with utility classes.",
+    "duration": 6,
+    "level": "beginner",
+    "ratingsAverage": 4.6,
+    "ratingsQuantity": 112,
+    "imageCover": "tailwind-ui-cover.jpg",
+    "promoVideo": "https://example.com/videos/tailwind-promo.mp4",
+    "isFree": true,
+    "price": 0,
+    "certificate": {
+      "enabled": false,
+      "requireAllSections": false,
+      "requireQuizzes": false
+    },
+    "studentsCount": 780,
+    "articles": [
+      {
+        "title": "Extracting Component Variants Cleanly",
+        "content": "Avoid duplicated class strings by composing small UI primitives.",
+        "url": "https://example.com/articles/tailwind-variants"
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "name": "GraphQL & Apollo Server Crash Course",
+    "description": "Design typed schemas, resolvers, DataLoader batching, and cursor pagination for flexible client queries.",
+    "summary": "Avoid N+1 queries and build GraphQL APIs.",
+    "duration": 13,
+    "level": "intermediate",
+    "ratingsAverage": 4.1,
+    "ratingsQuantity": 29,
+    "imageCover": "graphql-apollo-cover.jpg",
+    "promoVideo": "https://example.com/videos/graphql-promo.mp4",
+    "isFree": false,
+    "price": 75,
+    "priceDiscount": 10,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": false,
+      "requireQuizzes": false
+    },
+    "studentsCount": 130,
+    "articles": [
+      {
+        "title": "Solving N+1 with DataLoader",
+        "content": "Batch and cache per-request lookups to keep resolver latency predictable.",
+        "url": "https://example.com/articles/dataloader-n1"
+      }
+    ],
+    "status": "archived"
+  },
+  {
+    "name": "Automated Testing with Jest & Supertest",
+    "description": "Write unit tests, integration tests for Express routes, and mocking strategies for reliable CI pipelines.",
+    "summary": "Test controllers, services, and API contracts.",
+    "duration": 9,
+    "level": "beginner",
+    "ratingsAverage": 4.7,
+    "ratingsQuantity": 74,
+    "imageCover": "jest-supertest-cover.jpg",
+    "promoVideo": "https://example.com/videos/testing-promo.mp4",
+    "isFree": false,
+    "price": 55,
+    "priceDiscount": 15,
+    "certificate": {
+      "enabled": true,
+      "requireAllSections": true,
+      "requireQuizzes": true
+    },
+    "studentsCount": 240,
+    "articles": [
+      {
+        "title": "Testing Error Middleware Cleanly",
+        "content": "Verify status codes, error payloads, and validation edge cases.",
+        "url": "https://example.com/articles/testing-errors"
       }
     ],
     "status": "published"
