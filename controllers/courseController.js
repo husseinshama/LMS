@@ -1,5 +1,5 @@
 const Course = require('./../models/courseModel');
-const ApiFeatures = require('./../Utils/ApiFeatures');
+const ApiFeatures = require('../utils/apiFeatures');
 
 exports.aliasTopCourses = (req, res, next) => {
   req.query.limit = '3';
