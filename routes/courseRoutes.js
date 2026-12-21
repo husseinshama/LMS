@@ -4,6 +4,7 @@ const courseController = require('./../controllers/courseController');
 const router = express.Router();
 
 // router.param('id', courseController.checkID);
+
 router
   .route('/top-3-cheap')
   .get(courseController.aliasTopCourses, courseController.getAllCourses);

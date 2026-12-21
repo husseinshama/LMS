@@ -8,11 +8,11 @@ const courseSchema = new mongoose.Schema(
       unique: true,
       trim: true,
       minLength: [
-        40,
+        10,
         'A course name must have less or equal then 40 characters',
       ],
       maxLength: [
-        10,
+        40,
         'A course name must have more or equal then 10 characters',
       ],
     },
@@ -139,20 +139,18 @@ const courseSchema = new mongoose.Schema(
 );
 
 // Document middleware
-courseSchema.pre('save', function (next) {
+courseSchema.pre('save', function () {
   this.slug = slugify(this.name, { lower: true });
-  next();
 });
 
 // Query middleware
-courseSchema.pre(/^find/, function (next) {
+courseSchema.pre(/^find/, function () {
   this.find({ secretCourse: { $ne: true } });
-  next();
 });
 
 // Aggregation middleware
-courseSchema.pre('aggregate', function (next) {
-  this.pipeline({ match: { secretCourse: { $ne: true } } });
+courseSchema.pre('aggregate', function () {
+  this.pipeline().unshift({ $match: { secretCourse: { $ne: true } } });
 });
 
 const Course = mongoose.model('Course', courseSchema);

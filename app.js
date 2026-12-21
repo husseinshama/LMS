@@ -16,4 +16,10 @@ app.use(express.json());
 app.use('/api/v1/courses', courseRouter);
 app.use('/api/v1/users', userRouter);
 
+// app.all('/{*splat}', (req, res) => {
+//   res.status(404).json({
+//     status: 'fail',
+//     message: `Can't find ${req.originalUrl} on this server! `,
+//   });
+// });
 module.exports = app;

@@ -1,5 +1,6 @@
 const Course = require('./../models/courseModel');
 const ApiFeatures = require('./../Utils/ApiFeatures');
+
 exports.aliasTopCourses = (req, res, next) => {
   req.query.limit = '3';
   req.query.sort = '-ratingsAverage,price';
