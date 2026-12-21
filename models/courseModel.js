@@ -7,6 +7,14 @@ const courseSchema = new mongoose.Schema(
       required: [true, 'A course must have a name'],
       unique: true,
       trim: true,
+      minLength: [
+        40,
+        'A course name must have less or equal then 40 characters',
+      ],
+      maxLength: [
+        10,
+        'A course name must have more or equal then 10 characters',
+      ],
     },
     slug: String,
     description: {
@@ -66,6 +74,14 @@ const courseSchema = new mongoose.Schema(
     priceDiscount: {
       type: Number,
       min: [0, 'Discount cannot be negative'],
+      validate: {
+        validator: function (val) {
+          if (val === undefined || val === null) return true;
+          if (typeof this.price !== 'number') return true;
+          return val <= this.price;
+        },
+        message: 'Discount price ({VALUE}) should be below regular price',
+      },
     },
     certificate: {
       enabled: {
