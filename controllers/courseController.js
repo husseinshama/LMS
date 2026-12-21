@@ -1,7 +1,7 @@
 const Course = require('./../models/courseModel');
 const ApiFeatures = require('../utils/apiFeatures');
 const catchAsync = require('./../utils/catchAsync');
-
+const AppError = require('./../utils/appError');
 exports.aliasTopCourses = (req, res, next) => {
   req.query.limit = '3';
   req.query.sort = '-ratingsAverage,price';
@@ -9,7 +9,7 @@ exports.aliasTopCourses = (req, res, next) => {
   next();
 };
 
-exports.getAllCourses = catchAsync(async (req, res) => {
+exports.getAllCourses = catchAsync(async (req, res, next) => {
   // Execute query
   const features = new ApiFeatures(Course.find(), req.query)
     .filter()
@@ -27,8 +27,12 @@ exports.getAllCourses = catchAsync(async (req, res) => {
   });
 });
 
-exports.getCourse = catchAsync(async (req, res) => {
+exports.getCourse = catchAsync(async (req, res, next) => {
   const course = await Course.findById(req.params.id);
+
+  if (!course) {
+    return next(new AppError('There is no course with that ID', 404));
+  }
   res.status(200).json({
     status: 'success',
     data: {
@@ -36,8 +40,9 @@ exports.getCourse = catchAsync(async (req, res) => {
     },
   });
 });
-exports.createCourse = catchAsync(async (req, res) => {
+exports.createCourse = catchAsync(async (req, res, next) => {
   const newCourse = await Course.create(req.body);
+
   res.status(201).json({
     status: 'success',
     data: {
@@ -45,11 +50,16 @@ exports.createCourse = catchAsync(async (req, res) => {
     },
   });
 });
-exports.updateCourse = catchAsync(async (req, res) => {
+exports.updateCourse = catchAsync(async (req, res, next) => {
   const course = await Course.findByIdAndUpdate(req.params.id, req.body, {
     new: true,
     runValidators: true,
   });
+
+  if (!course) {
+    return next(new AppError('There is no course with that ID', 404));
+  }
+
   res.status(200).json({
     status: 'success',
     data: {
@@ -57,14 +67,17 @@ exports.updateCourse = catchAsync(async (req, res) => {
     },
   });
 });
-exports.deleteCourse = catchAsync(async (req, res) => {
-  // eslint-disable-next-line no-unused-vars
+exports.deleteCourse = catchAsync(async (req, res, next) => {
   const course = await Course.findByIdAndDelete(req.params.id);
+
+  if (!course) {
+    return next(new AppError('There is no course with that ID', 404));
+  }
   res.status(204).json({
     status: 'success',
   });
 });
-exports.getCourseStats = catchAsync(async (req, res) => {
+exports.getCourseStats = catchAsync(async (req, res, next) => {
   const stats = await Course.aggregate([
     {
       $match: {
