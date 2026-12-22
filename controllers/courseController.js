@@ -52,7 +52,7 @@ exports.createCourse = catchAsync(async (req, res, next) => {
 });
 exports.updateCourse = catchAsync(async (req, res, next) => {
   const course = await Course.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+    returnDocument: 'after',
     runValidators: true,
   });
 
