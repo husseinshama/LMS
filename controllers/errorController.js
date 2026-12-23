@@ -1,27 +1,31 @@
 const AppError = require('./../utils/appError');
 
 const handleCastErrorDB = (err) => {
-  const message = `invalid ${err.path}: ${err.value}`;
+  const message = `Invalid ${err.path}: ${err.value}`;
   return new AppError(message, 400);
 };
 
 const handleDuplicateFieldsDB = (err) => {
-  const value = err.errmsg.match(/(["'])(?:(?=(\\?))\2.)*?\1/)[0];
-  const message = `Duplicate field value: ${value}, Please use another value!`;
+  const keyValue = err.keyValue || err.errorResponse?.keyValue;
+  const errmsg = err.errmsg || err.errorResponse?.errmsg || '';
+  const match = errmsg.match(/(["'])(?:(?=(\\?))\2.)*?\1/);
 
+  const value = keyValue
+    ? Object.values(keyValue).join(', ')
+    : match?.[0] || 'duplicate value';
+
+  const message = `Duplicate field value: ${value}. Please use another value!`;
   return new AppError(message, 400);
 };
 
-const handleValidtaionErrorDB = (err) => {
-  const errors = Object.values(err.errors).map((el) => el.message);
-
-  const message = `Invalid input data: ${errors.join('. ')}`;
-
+const handleValidationErrorDB = (err) => {
+  const errors = Object.values(err.errors || {}).map((el) => el.message);
+  const message = `Invalid input data. ${errors.join('. ')}`;
   return new AppError(message, 400);
 };
 
 const sendErrorDev = (err, res) => {
-  res.status(err.statusCode).json({
+  return res.status(err.statusCode).json({
     status: err.status,
     error: err,
     message: err.message,
@@ -30,41 +34,44 @@ const sendErrorDev = (err, res) => {
 };
 
 const sendErrorProd = (err, res) => {
-  // Operational, trusted error: send message to client
   if (err.isOperational) {
-    res.status(err.statusCode).json({
+    return res.status(err.statusCode).json({
       status: err.status,
       message: err.message,
     });
-
-    // Programming or other unknown error: don't leak error details
-  } else {
-    console.log('ERROR 💥', err);
-
-    // send generic message
-    res.status(500).json({
-      status: 'fail',
-      message: 'Something went very wrong!',
-    });
   }
+
+  console.error('ERROR 💥', err);
+  return res.status(500).json({
+    status: 'error',
+    message: 'Something went very wrong!',
+  });
 };
 
 module.exports = (err, req, res, next) => {
   err.statusCode = err.statusCode || 500;
-  err.status = err.status || 'error';
+  err.status =
+    err.status || (String(err.statusCode).startsWith('4') ? 'fail' : 'error');
 
   if (process.env.NODE_ENV === 'development') {
-    sendErrorDev(err, res);
-  } else if (process.env.NODE_ENV === 'production') {
-    let error = Object.assign(Object.create(Object.getPrototypeOf(err)), err);
+    return sendErrorDev(err, res);
+  }
 
-    error.message = err.message;
-    error.name = err.name;
+  if (process.env.NODE_ENV === 'production') {
+    const base = err && typeof err === 'object' ? err : new Error(String(err));
+    let error = Object.assign(Object.create(Object.getPrototypeOf(base)), base);
+    error.message = base.message;
+    error.name = base.name;
+    error.statusCode = err.statusCode;
+    error.status = err.status;
 
     if (error.name === 'CastError') error = handleCastErrorDB(error);
-    if (error.code === 11000) error = handleDuplicateFieldsDB(error);
+    if (error.code === 11000 || error.errorResponse?.code === 11000) {
+      error = handleDuplicateFieldsDB(error);
+    }
     if (error.name === 'ValidationError')
-      error = handleValidtaionErrorDB(error);
-    sendErrorProd(error, res);
+      error = handleValidationErrorDB(error);
+
+    return sendErrorProd(error, res);
   }
 };
