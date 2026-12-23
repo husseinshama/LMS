@@ -27,6 +27,14 @@ const server = app.listen(port, () => {
 process.on('unhandledRejection', (err) => {
   console.log('UNHANDELD REJECTION! 💥 shutting down...');
   console.log(err.name, err.message);
+
+  const forceExit = setTimeout(() => {
+    console.error('Forcing shutdown...');
+    process.exit(1);
+  }, 5000);
+
+  forceExit.unref();
+
   server.close(() => {
     process.exit(1);
   });

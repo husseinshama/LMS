@@ -33,15 +33,21 @@ const sendErrorDev = (err, res) => {
   });
 };
 
-const sendErrorProd = (err, res) => {
+const sendErrorProd = (err, req, res) => {
   if (err.isOperational) {
     return res.status(err.statusCode).json({
       status: err.status,
       message: err.message,
     });
   }
-
-  console.error('ERROR 💥', err);
+  console.error({
+    level: 'error',
+    timestamp: new Date().toISOString(),
+    method: req.method,
+    url: req.originalUrl,
+    message: err.message,
+    stack: err.stack,
+  });
   return res.status(500).json({
     status: 'error',
     message: 'Something went very wrong!',
