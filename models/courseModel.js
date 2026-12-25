@@ -7,13 +7,13 @@ const courseSchema = new mongoose.Schema(
       required: [true, 'A course must have a name'],
       unique: true,
       trim: true,
-      minLength: [
+      minlength: [
         10,
-        'A course name must have less or equal then 40 characters',
-      ],
-      maxLength: [
-        40,
         'A course name must have more or equal then 10 characters',
+      ],
+      maxlength: [
+        40,
+        'A course name must have less or equal then 40 characters',
       ],
     },
     slug: String,
