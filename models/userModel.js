@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const validator = require('validator');
 const bcrypt = require('bcrypt');
+const crypto = require('crypto');
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -14,13 +15,19 @@ const userSchema = new mongoose.Schema({
 
   email: {
     type: String,
-    required: [true, 'An email is reuired to login or signup'],
+    required: [true, 'An email is required to login or signup'],
     trim: true,
     unique: true,
     lowercase: true,
     validate: [validator.isEmail, 'Please provide a valid email'],
   },
   photo: String,
+
+  role: {
+    type: String,
+    enum: ['student', 'instructor', 'admin'],
+    default: 'student',
+  },
 
   password: {
     type: String,
@@ -30,9 +37,15 @@ const userSchema = new mongoose.Schema({
   },
   passwordConfirm: {
     type: String,
-    required: [true, 'Please confirm your password'],
+    required: [
+      function () {
+        return this.isNew || this.isModified('password');
+      },
+      'Please confirm your password',
+    ],
     validate: {
       validator: function (el) {
+        if (!this.isNew && !this.isModified('password')) return true;
         return el === this.password;
       },
       message: 'Passwords are not the same',
@@ -40,6 +53,9 @@ const userSchema = new mongoose.Schema({
   },
 
   passwordChangedAt: Date,
+
+  passwordResetToken: String,
+  passwordResetExpires: Date,
 });
 
 userSchema.pre('save', async function () {
@@ -51,6 +67,12 @@ userSchema.pre('save', async function () {
 
   // Delete passwordConfirm field
   this.passwordConfirm = undefined;
+});
+
+userSchema.pre('save', function () {
+  if (!this.isModified('password') || this.isNew) return;
+
+  this.passwordChangedAt = Date.now() - 1000;
 });
 
 userSchema.methods.correctPassword = async function (
@@ -71,6 +93,18 @@ userSchema.methods.changedPasswordAfter = function (JWTTimestamp) {
 
   // Not changed
   return false;
+};
+
+userSchema.methods.createPasswordResetToken = function () {
+  const resetToken = crypto.randomBytes(32).toString('hex');
+  this.passwordResetToken = crypto
+    .createHash('sha256')
+    .update(resetToken)
+    .digest('hex');
+
+  this.passwordResetExpires = Date.now() + 10 * 60 * 1000;
+
+  return resetToken;
 };
 
 const User = mongoose.model('User', userSchema);
