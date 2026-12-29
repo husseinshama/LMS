@@ -51,7 +51,11 @@ const userSchema = new mongoose.Schema({
       message: 'Passwords are not the same',
     },
   },
-
+  active: {
+    type: Boolean,
+    default: true,
+    select: false,
+  },
   passwordChangedAt: Date,
 
   passwordResetToken: String,
@@ -106,6 +110,10 @@ userSchema.methods.createPasswordResetToken = function () {
 
   return resetToken;
 };
+
+userSchema.pre(/^find/, function () {
+  this.find({ active: { $ne: false } });
+});
 
 const User = mongoose.model('User', userSchema);
 
